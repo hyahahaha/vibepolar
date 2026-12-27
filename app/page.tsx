@@ -30,12 +30,12 @@ export default function Home() {
           <p className="availability">iPhone · 18歳以上</p>
         </div>
         <figure className="map-example">
-          <figcaption>画面例（合成データ） · 全国地図の拡大例</figcaption>
+          <figcaption>画面例（説明用の合成データです。<br />表示された票数・割合は<br />実際の投票結果ではありません。）<br />全国の回答傾向</figcaption>
           <img
-            src="/assets/03_result_map.jpg"
-            alt="全国の都道府県を表示した結果地図の拡大画面。関東周辺と回答割合を表示"
-            width="1320"
-            height="2868"
+            src="/assets/national-result.jpg"
+            alt="全国の都道府県の回答傾向を青と黄色で示した結果地図"
+            width="1124"
+            height="2308"
           />
         </figure>
       </section>
@@ -71,6 +71,7 @@ export default function Home() {
             <p className="question-route">Vibe <span>→</span> 気分で探す <span>→</span> フード <span>→</span> 質問名</p>
           </article>
         </div>
+        <p className="question-posting">気になる疑問は、自分で二択の質問として投稿できます（審査後に公開）。</p>
       </section>
 
       <section className="closing-band" aria-labelledby="closing-title">
@@ -78,6 +79,7 @@ export default function Home() {
         <h2 id="closing-title">あなたの選択から、<br />新しい発見へ。</h2>
         <a className="primary-link store-link" href="https://apps.apple.com/jp/app/vibepolar/id6791248388">App Storeで見る <span aria-hidden="true">↗</span></a>
         <p className="availability">iPhone · 18歳以上</p>
+        <p className="setup-note">メールアドレスや表示名の登録は不要です。<br />ご利用には初回設定が必要です。</p>
       </section>
       <section className="data-band" aria-labelledby="data-title">
         <div>

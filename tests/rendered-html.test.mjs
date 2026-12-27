@@ -44,11 +44,15 @@ test("server-renders the VibePolar public home page", async () => {
   assert.match(html, /<html lang="ja">/);
   assert.match(html, /みんなちがう。/);
   assert.match(html, /だから、おもしろい。/);
-  assert.match(html, /画面例（合成データ）/);
-  assert.match(html, /全国地図の拡大例/);
+  assert.match(html, /画面例（説明用の合成データです。<br\s*\/?>(?:<!-- -->)?表示された票数・割合は<br\s*\/?>(?:<!-- -->)?実際の投票結果ではありません。）/);
+  assert.match(html, /全国の回答傾向/);
+  assert.match(html, /width="1124" height="2308"/);
   assert.match(html, /朝ごはんはパン派？/);
   assert.match(html, /うどんはコシが強い派？/);
   assert.match(html, /18歳以上/);
+  assert.match(html, /気になる疑問は、自分で二択の質問として投稿できます（審査後に公開）。/);
+  assert.match(html, /メールアドレスや表示名の登録は不要です。/);
+  assert.match(html, /ご利用には初回設定が必要です。/);
   assert.equal((html.match(/href="https:\/\/apps\.apple\.com\/jp\/app\/vibepolar\/id6791248388"/g) ?? []).length, 2);
   assert.match(html, /href="\/privacy"/);
   assert.match(html, /href="\/support"/);
@@ -79,12 +83,13 @@ test("server-renders support and account deletion guidance", async () => {
 
 test("static Pages home preserves acquisition content and routes", async () => {
   const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
-  for (const phrase of ["みんなちがう。", "だから、おもしろい。", "画面例（合成データ）", "全国地図の拡大例", "朝ごはんはパン派？", "うどんはコシが強い派？", "18歳以上", "公開された結果", "地域ごとの内訳が表示されないことがあります"]) {
+  for (const phrase of ["みんなちがう。", "だから、おもしろい。", "画面例（説明用の合成データです。", "表示された票数・割合は", "実際の投票結果ではありません。）", "全国の回答傾向", "朝ごはんはパン派？", "うどんはコシが強い派？", "18歳以上", "公開された結果", "地域ごとの内訳が表示されないことがあります", "気になる疑問は、自分で二択の質問として投稿できます（審査後に公開）。", "メールアドレスや表示名の登録は不要です。", "ご利用には初回設定が必要です。"]) {
     assert.ok(html.includes(phrase), phrase);
   }
   assert.equal((html.match(/href="https:\/\/apps\.apple\.com\/jp\/app\/vibepolar\/id6791248388"/g) ?? []).length, 2);
   assert.match(html, /href="privacy\/"/);
   assert.match(html, /href="support\/"/);
   assert.match(html, /https:\/\/vibepolar\.app\/assets\/og-home\.png/);
-  assert.deepEqual(await readFile(new URL("../public/assets/03_result_map.jpg", import.meta.url)), await readFile(new URL("../docs/assets/03_result_map.jpg", import.meta.url)));
+  assert.match(html, /width="1124" height="2308"/);
+  assert.deepEqual(await readFile(new URL("../public/assets/national-result.jpg", import.meta.url)), await readFile(new URL("../docs/assets/national-result.jpg", import.meta.url)));
 });
