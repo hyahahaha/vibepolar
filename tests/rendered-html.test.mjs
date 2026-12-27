@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 
 async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -41,10 +42,17 @@ test("server-renders the VibePolar public home page", async () => {
   const html = await htmlFor("/");
 
   assert.match(html, /<html lang="ja">/);
-  assert.match(html, /街のVibeが、地図になる。/);
+  assert.match(html, /みんなちがう。/);
+  assert.match(html, /だから、おもしろい。/);
+  assert.match(html, /画面例（合成データ）/);
+  assert.match(html, /全国地図の拡大例/);
+  assert.match(html, /朝ごはんはパン派？/);
+  assert.match(html, /うどんはコシが強い派？/);
+  assert.match(html, /18歳以上/);
+  assert.equal((html.match(/href="https:\/\/apps\.apple\.com\/jp\/app\/vibepolar\/id6791248388"/g) ?? []).length, 2);
   assert.match(html, /href="\/privacy"/);
   assert.match(html, /href="\/support"/);
-  assert.match(html, /content="https:\/\/vibepolar\.app\/og\.png"/);
+  assert.match(html, /content="https:\/\/vibepolar\.app\/assets\/og-home\.png"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 });
 
@@ -66,4 +74,17 @@ test("server-renders support and account deletion guidance", async () => {
   assert.match(html, /マイページ/);
   assert.match(html, /匿名アカウントとデータの削除/);
   assert.match(html, /mailto:vibemap\.support@gmail\.com/);
+});
+
+
+test("static Pages home preserves acquisition content and routes", async () => {
+  const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
+  for (const phrase of ["みんなちがう。", "だから、おもしろい。", "画面例（合成データ）", "全国地図の拡大例", "朝ごはんはパン派？", "うどんはコシが強い派？", "18歳以上", "公開された結果", "地域ごとの内訳が表示されないことがあります"]) {
+    assert.ok(html.includes(phrase), phrase);
+  }
+  assert.equal((html.match(/href="https:\/\/apps\.apple\.com\/jp\/app\/vibepolar\/id6791248388"/g) ?? []).length, 2);
+  assert.match(html, /href="privacy\/"/);
+  assert.match(html, /href="support\/"/);
+  assert.match(html, /https:\/\/vibepolar\.app\/assets\/og-home\.png/);
+  assert.deepEqual(await readFile(new URL("../public/assets/03_result_map.jpg", import.meta.url)), await readFile(new URL("../docs/assets/03_result_map.jpg", import.meta.url)));
 });
