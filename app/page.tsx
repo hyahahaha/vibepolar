@@ -29,8 +29,8 @@ export default function Home() {
           <a className="primary-link store-link" href="https://apps.apple.com/jp/app/vibepolar/id6791248388">App Storeで見る <span aria-hidden="true">↗</span></a>
           <p className="availability">iPhone · 18歳以上</p>
           <p className="setup-note">
-            <Link className="text-link" href="/privacy#update-notice">プライバシーポリシー改訂のお知らせ</Link><br />
-            削除した投票や質問申請の照合について、1.3.0をご利用の方にもご案内します。
+            <Link className="text-link" href="/privacy#update-notice">分析への協力と削除時の照合を延期します</Link><br />
+            今回の更新では、削除した投票や質問申請を分析のために照合しません。1.3.0をご利用の方も同様です。
           </p>
         </div>
         <figure className="map-example">
